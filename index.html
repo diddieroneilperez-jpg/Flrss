@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+#boton{
+background:#1f6fff;
+color:white;
+border:none;
+padding:20px 50px;
+font-size:30px;
+border-radius:18px;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+#boton:hover{
+transform:scale(1.08);
+}
+
+#contenido{
+display:none;
+text-align:center;
+animation:aparecer 1s;
+}
+
+h1{
+color:#ff4f8b;
+font-size:38px;
+margin-bottom:20px;
+}
+
+p{
+font-size:20px;
+color:#555;
+margin-bottom:20px;
+padding:0 20px;
+}
+
+img{
+width:320px;
+max-width:90%;
+border-radius:20px;
+box-shadow:0 0 30px rgba(0,0,0,.2);
+animation:zoom 1s;
+}
+
+.confeti{
+position:fixed;
+top:-20px;
+width:10px;
+height:18px;
+animation:caer 4s linear forwards;
+}
+
+@keyframes caer{
+to{
+transform:translateY(120vh) rotate(720deg);
+}
+}
+
+@keyframes aparecer{
+from{
+opacity:0;
+transform:scale(.8);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+@keyframes zoom{
+from{
+transform:scale(.5);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+</style>
+
+</head>
+<body>
+
+<button id="boton">PRESIÓNALE</button>
+
+<div id="contenido">
+<h1>💖 Para la mujer más hermosa 💖</h1>
+
+<p>
+Cada una de estas flores representa lo especial que eres para mí.
+Espero que este pequeño detalle te saque una sonrisa. 🌷❤️
+</p>
+
+<img src="flores.jpg">
+</div>
+
+<script>
+
+const boton=document.getElementById("boton");
+const contenido=document.getElementById("contenido");
+
+boton.onclick=function(){
+
+boton.style.display="none";
+contenido.style.display="block";
+
+const colores=["#ff4d4d","#4da6ff","#ffe14d","#66ff66","#ff66d9","#ff914d"];
+
+for(let i=0;i<250;i++){
+
+let c=document.createElement("div");
+
+c.className="confeti";
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.background=colores[Math.floor(Math.random()*colores.length)];
+
+c.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(c);
+
+setTimeout(()=>c.remove(),5000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
